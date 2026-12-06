@@ -1,0 +1,22 @@
+{
+  "name": "stiglitz-weiss-1981",
+  "version": "1.0.0",
+  "description": "Stiglitz and Weiss's credit rationing rebuilt: why a higher loan rate can lower a bank's return, why that return climbs back at the highest rates, and when the hill in their figure is real.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "start": "sirv public -D -m 1",
+    "check": "node verify/check-numbers.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "sirv-cli": "^1.0.0",
+    "svelte": "^5.57.0",
+    "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "katex": "^0.12.0"
+  }
+}

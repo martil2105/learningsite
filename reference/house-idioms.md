@@ -401,6 +401,14 @@ checks this now.
   "Permission denied" and cannot be removed. The Vite articles' `ship.sh` (and the
   scaffold's) now writes that log with `mktemp`; the Svelte 3 copies still use the
   fixed path and will hit this the same way.
+- **Building in the cloud container and copying to the Mac.** When the VM
+  isn't mounted yet or is slow, build and verify in a clone of the GitHub repo in
+  the container. Then stage the article's own files (not `node_modules`,
+  `public/build`, the fonts or the browser-check tarball) under a fresh
+  `/mnt/user-data/outputs/<dir>/` and send them with `device_commit_files`, 50
+  files a call. Copy the fonts on the Mac from `_scaffold-svelte5/public/assets/`
+  with `cp -R`, compare an aggregate md5 of the source files on both sides, and
+  `chmod +x verify/ship.sh`, which can arrive without its executable bit.
 - **A plain `git status` leaves `.git/index.lock` behind** (the repository is
   `learningsite/` itself since 27 September 2026; before that it was `site/`).
   Git refreshes the index opportunistically, cannot unlink its lock on this
@@ -616,3 +624,33 @@ Rules from rows 29 to 33 of the finance slate (10 October 2026).
   shipped with `value-at-risk`'s `package.json` description, copied by the
   scaffold script; nothing renders it, so nothing caught it. The scaffold step
   that renames `name` has to rename `description` in the same edit.
+
+## Kinks, labels on a reference line, and slider values
+
+Rules from the first three credit articles (`loan-pricing`, `stiglitz-weiss-1981`,
+`covered-bonds`, December 2026).
+
+- **Put a curve's kink in its sample grid.** A path of
+  `min(B, 0.8 (1 − d) V)` sampled every 1% cuts the corner unless the kink's own
+  x is added: `[...DS, kink].sort((a, b) => a - b)`. `covered-bonds` does this
+  for every kinked line (one loan's cover, the bunched pool's first loss, the
+  top-up that starts at 34.3%), and its read-back checks at the kinks rely on it.
+- **A label on a horizontal reference line can sit on that line's markers at
+  390px and nowhere near them at 1280px.** `covered-bonds` drew "legal minimum,
+  105%" under the open circle at 12.5% on a phone. Shorten it ("legal 105%") or
+  put it at an end with no markers, and look at the phone screenshot.
+- **Slider value text needs `white-space: nowrap`.** "8 points" broke onto two
+  lines in a 200px slider in `loan-pricing` at desktop width. The finance kit's
+  `Slider.svelte` has it now; widen the slider to 300 before shortening a label.
+- **A tick label with a prefix or a unit breaks the shared `scales()`
+  read-back.** `loan-pricing`'s maturity panel labels its ticks "×1", "×1.5",
+  and `parseFloat("×1.5")` is NaN, so every read-back on that panel failed.
+  Parse with a local helper that strips the sign, or keep tick text numeric.
+- **Don't emit a zero-width rect when a split lands a hair past a band's
+  edge.** In `stiglitz-weiss-1981` the cutoff at 12.5% computes as
+  0.9600000000000002, one step past the band's edge, and drew an "apply" rect
+  0px wide that the checks then found. Emit a band only when it is wider than
+  1e-9.
+- **Factor a difference of squares near a band's edge.** The same article's
+  mean over a band, (hi² − a²)/2, lost five digits to cancellation at the
+  highest rate (0.0999942 for 0.1); (hi − a)(hi + a)/2 keeps them.

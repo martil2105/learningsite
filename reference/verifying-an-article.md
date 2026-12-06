@@ -612,3 +612,29 @@ Rules from rows 29 to 33 of the finance slate (10 October 2026).
   Baa-over-Aaa gap rises with λ and then falls once both bonds are nearly sure
   to default in the market's eyes; searching λ up to 3 returned 3. The search
   stops at 0.6 and the check asserts the gap still rises there.
+
+## A slate's hypothesis is a claim to test
+
+Rules from the first three credit articles (December 2026).
+
+- **The slate's prediction is the first received claim, not the angle.**
+  `covered-bonds`' slate row predicted that a 20% fall in house prices removes
+  more than 20% of eligible cover for a book at 60–75% LTV. The first probe
+  found 5.66%, and then that the prediction can't hold for any pool: each
+  loan's eligible part min(B, 0.8(1 − d)V) is at least (1 − d)·min(B, 0.8V).
+  The refutation became the maths section and the angle turned round. Put the
+  slate's line in the claim table with its verdict, so the change is on record.
+- **A bound that holds for every input gets a random check, not the article's
+  own case.** E(d) ≥ (1 − d)E(0) is asserted over 2,000 random pools, with
+  loans already past the limit, at falls from 1% to 99%. On the article's own
+  pool alone it would pass for reasons unrelated to the bound.
+- **A closed form over bands is checked against units counted one by one.**
+  The eligible share is an integral over uniform bands of LTV; 100,000 loans
+  placed at their quantiles agree with it to 1e-6 at every fall, under both
+  the 80% limit and the old 75% one, and so does the count of loans past the
+  limit.
+- **A paper explainer's figure is rebuilt, not trusted.** Stiglitz and Weiss's
+  hump-shaped return is real only with their incentive effect; with adverse
+  selection alone and a continuum of types, the return's global maximum is at
+  the highest rate anyone pays (Arnold and Riley 2009), and two groups give a
+  dip, not a hill. `stiglitz-weiss-1981` asserts both shapes.

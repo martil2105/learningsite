@@ -30,6 +30,13 @@ the same four with `track: "finance"`, its own `spine_order` from 1 and its
 finance slate ID (`Fm1`, `Fr3`, …) as the `unit`; `render-index.py` draws it as a
 third spine, between economics and machine learning.
 
+The credit line (slate `claude/credit-curriculum-slate.md`, from December
+2026) has slate IDs `Cb1`, `Cm4`, `Ci3`, … for its `unit`, but
+`render-index.py` knows only the economics and finance spines and draws any
+other `track` as machine learning. Before the first credit entry goes in,
+either add a credit spine there or file the credit rows under `track:
+"finance"` with their own IDs; Martin decides which.
+
 The blurb is the article's actual claim in one or two sentences, not a
 description of the topic. The blurb and the bridge are reader text, so they
 follow `reference/writing-the-prose.md` like the page does:
